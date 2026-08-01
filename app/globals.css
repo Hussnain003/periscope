@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+/*
+  One theme: warm paper, ink, and a single burnt orange.
+
+  The rules that keep it coherent, and the reason there is no second accent:
+  - Paper is the page. White is reserved for things that ARE objects (cards).
+  - Orange is used for exactly three things: a quote mark, a live state, and the
+    one button that starts something. Never for a surface.
+  - Hairlines, not shadows. Depth comes from the paper/white contrast.
+  - Serif for anything quoted or headline-sized, sans for prose, mono only for
+    URLs and numbers.
+
+  Components reference the semantic tokens and never a raw hue, so this block is
+  the only place the look of the app lives.
+*/
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.977 0.009 82);
+  --foreground: oklch(0.26 0.022 48);
+
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+
+  --primary: oklch(0.605 0.16 42);
+  --primary-foreground: oklch(0.99 0.006 80);
+
+  --secondary: oklch(0.955 0.014 78);
+  --secondary-foreground: var(--foreground);
+
+  --muted: oklch(0.955 0.014 78);
+  --muted-foreground: oklch(0.53 0.028 52);
+
+  --accent: oklch(0.945 0.02 72);
+  --accent-foreground: var(--foreground);
+
+  --destructive: oklch(0.53 0.17 28);
+  --destructive-foreground: oklch(0.99 0.008 40);
+
+  --border: oklch(0.9 0.014 72);
+  --input: oklch(0.9 0.014 72);
+  --ring: oklch(0.605 0.16 42);
+
+  --chart-1: oklch(0.605 0.16 42);
+  --chart-2: oklch(0.7 0.12 68);
+  --chart-3: oklch(0.6 0.09 26);
+  --chart-4: oklch(0.62 0.08 120);
+  --chart-5: oklch(0.58 0.11 10);
+
+  --sidebar: oklch(0.977 0.009 82);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-fraunces);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/40;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 20%, transparent);
+  }
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+@layer utilities {
+  /* The one micro-label style: mono, small caps feel, wide tracking. Used for
+     section labels and nothing else, so the page has one voice for metadata. */
+  .label {
+    @apply font-mono text-[0.65rem] uppercase tracking-[0.18em] text-muted-foreground;
+  }
+  /* Cards are paper on paper: a hairline and a whisper of lift, never a shadow
+     you can point at. */
+  .paper {
+    @apply rounded-2xl border border-border bg-card;
+    box-shadow: 0 1px 1px oklch(0.6 0.04 60 / 0.03);
+  }
+}

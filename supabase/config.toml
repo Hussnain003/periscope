@@ -1,0 +1,12 @@
+# Trimmed on purpose. This repo never runs the local Supabase stack — there is
+# no `supabase start` in the workflow, because the app's only database is the
+# hosted project and the migrations are pushed straight to it. Everything the
+# CLI needs beyond this it fills in from its own defaults.
+#
+# Regenerate a full one with `npx supabase init --force` if you ever do want the
+# local stack.
+
+project_id = "periscope"
+
+[db]
+major_version = 17
